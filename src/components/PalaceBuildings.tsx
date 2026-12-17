@@ -5,6 +5,8 @@ import cottageRight from '@/assets/palace-cottage-right.webp.asset.json';
 import cottageFarRight from '@/assets/palace-cottage-far-right.webp.asset.json';
 import pedestal from '@/assets/palace-pedestal.webp.asset.json';
 import stonePath from '@/assets/palace-grounds-plate.webp.asset.json';
+import gateRoad from '@/assets/palace-gate-road.webp.asset.json';
+import map from '@/assets/pinewood-map-no-track.webp.asset.json';
 
 // Pieces of the owner's castle picture, each its own transparent sprite in native map
 // pixels on the upper-right grass. Every piece sits where the picture has it under one
@@ -15,6 +17,14 @@ import stonePath from '@/assets/palace-grounds-plate.webp.asset.json';
 // benches and cannons), cropped to picture px (108, 366)-(1125, 1058) and placed by PalaceDecor's
 // mapping map = (750, 67.4) + 0.44 x picture px: it is not shrunk by SCALE below.
 const PATH = { url: stonePath.url, left: 797.5, top: 228.4, w: 447.5, h: 304.5 } as const;
+
+// The last stretch of cobbles down to the gate and the dirt path outside it, cut from picture
+// px (500, 1040)-(760, 1297) and placed by the same 0.44 mapping; the wall's gate band covers
+// its empty middle. Drawn before the paving plate so the plate's edge overlaps it.
+const GATE_ROAD = { url: gateRoad.url, left: 970, top: 525, w: 114.4, h: 113.1 } as const;
+// The base map has a daisy where the right-hand terrace stands; plain grass from just beside
+// it (the same map picture, shifted) is laid over it with a soft edge.
+const DAISY_COVER = { left: 1127, top: 292, size: 78, from: 64 } as const;
 
 const BUILDINGS = [
   { id: 'cottage-far-left', name: 'Cottage, far left', url: cottageFarLeft.url, left: 772, w: 74, h: 95, foot: 316 },
@@ -35,6 +45,14 @@ const sy = (y: number) => ANCHOR.y + (y - ANCHOR.y) * SCALE;
 export function PalaceBuildings() {
   return (
     <>
+      <div data-testid="palace-daisy-cover" aria-hidden="true" className="pointer-events-none absolute"
+        style={{ left: DAISY_COVER.left, top: DAISY_COVER.top, width: DAISY_COVER.size, height: DAISY_COVER.size, zIndex: 1,
+          backgroundImage: `url(${map.url})`, backgroundSize: '1400px 1281px',
+          backgroundPosition: `${-(DAISY_COVER.left + DAISY_COVER.from)}px ${-DAISY_COVER.top}px`,
+          maskImage: 'radial-gradient(closest-side, #000 62%, transparent)' }} />
+      <img data-testid="palace-gate-road" src={GATE_ROAD.url} alt="Cobbled road to the gate and the dirt path outside it" draggable={false}
+        width={GATE_ROAD.w} height={GATE_ROAD.h} className="pointer-events-none absolute max-w-none"
+        style={{ left: GATE_ROAD.left, top: GATE_ROAD.top, zIndex: 1 }} />
       <img data-testid="palace-stone-path" src={PATH.url} alt="Cobblestone paths" draggable={false}
         width={PATH.w} height={PATH.h} className="pointer-events-none absolute max-w-none"
         style={{ left: PATH.left, top: PATH.top, zIndex: 1 }} />
