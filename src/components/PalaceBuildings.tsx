@@ -3,7 +3,7 @@ import cottageFarLeft from '@/assets/palace-cottage-far-left.webp.asset.json';
 import cottageLeft from '@/assets/palace-cottage-left.webp.asset.json';
 import cottageRight from '@/assets/palace-cottage-right.webp.asset.json';
 import cottageFarRight from '@/assets/palace-cottage-far-right.webp.asset.json';
-import lawn from '@/assets/palace-lawn-empty-plinth.webp.asset.json';
+import lawn from '@/assets/palace-lawn-stone-plinth.webp.asset.json';
 import wallsideTrees from '@/assets/palace-wallside-trees.webp.asset.json';
 import gateRoad from '@/assets/palace-gate-road.webp.asset.json';
 import { PalaceFlag } from './PalaceFlag';
