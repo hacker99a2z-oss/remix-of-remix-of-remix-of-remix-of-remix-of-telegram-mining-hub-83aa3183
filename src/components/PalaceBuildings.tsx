@@ -3,7 +3,7 @@ import cottageFarLeft from '@/assets/palace-cottage-far-left.webp.asset.json';
 import cottageLeft from '@/assets/palace-cottage-left.webp.asset.json';
 import cottageRight from '@/assets/palace-cottage-right.webp.asset.json';
 import cottageFarRight from '@/assets/palace-cottage-far-right.webp.asset.json';
-import lawn from '@/assets/palace-lawn-and-paths.webp.asset.json';
+import lawn from '@/assets/palace-lawn-empty-plinth.webp.asset.json';
 import wallsideTrees from '@/assets/palace-wallside-trees.webp.asset.json';
 import gateRoad from '@/assets/palace-gate-road.webp.asset.json';
 import { PalaceFlag } from './PalaceFlag';
@@ -14,7 +14,7 @@ import { PalaceFlag } from './PalaceFlag';
 // `foot` is the row a piece stands on: it sets the top edge and the depth sort against
 // the player's foot-y.
 // Everything on the ground inside the wall (lawn colour, cobbled roads, terraces, steps, the
-// statue plinth and lion, benches, cannons, flowerbeds and the small trees) is one piece cut
+// empty statue plinth (the owner had the lion removed), benches, cannons, flowerbeds and the small trees) is one piece cut
 // from the owner's picture along the inside of the wall sprite, picture px (61, 240)-(1154, 1104),
 // placed by PalaceDecor's mapping map = (750, 67.4) + 0.44 x picture px: not shrunk by SCALE.
 const LAWN = { url: lawn.url, left: 776.84, top: 173, w: 480.92, h: 380.16 } as const;
@@ -51,7 +51,7 @@ export function PalaceBuildings() {
       <img data-testid="palace-gate-road" src={GATE_ROAD.url} alt="Dirt path outside the gate" draggable={false}
         width={GATE_ROAD.w} height={GATE_ROAD.h} className="pointer-events-none absolute max-w-none"
         style={{ left: GATE_ROAD.left, top: GATE_ROAD.top, zIndex: 1 }} />
-      <img data-testid="palace-lawn" src={LAWN.url} alt="Palace lawn, cobbled roads, lion statue, benches and cannons" draggable={false}
+      <img data-testid="palace-lawn" src={LAWN.url} alt="Palace lawn, cobbled roads, stone plinth, benches and cannons" draggable={false}
         width={LAWN.w} height={LAWN.h} className="pointer-events-none absolute max-w-none"
         style={{ left: LAWN.left, top: LAWN.top, zIndex: 1 }} />
       <img data-testid="palace-wallside-trees" src={WALLSIDE_TREES.url} alt="" draggable={false}
