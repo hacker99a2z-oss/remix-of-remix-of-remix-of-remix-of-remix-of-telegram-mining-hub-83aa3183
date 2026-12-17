@@ -2,8 +2,8 @@ import wallArt from '@/assets/palace-wall-full.webp.asset.json';
 import propsArt from '@/assets/palace-props.webp.asset.json';
 import groundsArt from '@/assets/palace-grounds-pieces.webp.asset.json';
 
-// Everything around the castle that is not a building: the boundary wall, lion, cannons,
-// trees, torches, bushes and rocks (benches and cannons come with the paving plate). Each is its own sprite, placed by the foot
+// The boundary wall and what stands outside it: forest trees, rocks and flower bushes
+// (everything inside the wall comes with PalaceBuildings' lawn piece). Each is its own sprite, placed by the foot
 // point it has in the owner's picture (1213 x 1297) through the same picture-to-map
 // mapping PalaceBuildings ends up with: map = (750, 67.4) + 0.44 x picture px.
 const K = 0.44;
@@ -33,30 +33,10 @@ const SPRITES = {
 // [sprite, foot x, foot y, width] in picture px; a negative width mirrors the sprite.
 type Item = readonly [keyof typeof SPRITES, number, number, number];
 const ITEMS: readonly Item[] = [
-  ['lion', 625, 622, 135],
-  ['torch', 492, 614, 34], ['torch', 760, 614, 34],
-  // Trees inside the wall, at the spots the picture has them.
-  // Along the back wall.
-  ['fir', 232, 218, 46], ['fir', 262, 208, 40], ['fir', 305, 218, 60], ['bush', 215, 232, 34],
-  ['fir', 850, 228, 46], ['fir', 930, 218, 56], ['fir', 975, 212, 40], ['fir', 1005, 218, 40],
-  // Beside the side walls.
-  ['fir', 170, 302, 46], ['fir', 145, 358, 46], ['fir', 130, 432, 52], ['bush', 150, 470, 36],
-  ['fir', 1075, 302, 46], ['fir', 1095, 352, 46], ['fir', 1100, 432, 52], ['bush', 1085, 470, 36],
-  ['pine', 122, 548, 112], ['fir', 110, 632, 62], ['fir', 95, 702, 46],
-  ['pine', 1112, 548, 116], ['fir', 1125, 642, 52], ['fir', 1135, 702, 46],
-  ['pine', 100, 792, 112], ['fir', 125, 880, 86], ['fir', 105, 952, 66],
-  ['pine', 1080, 792, 106], ['fir', 1100, 872, 86], ['fir', 1120, 947, 66],
-  // In front of the cottages, on the edge of their terraces.
-  ['fir', 300, 468, 50], ['fir', 335, 466, 44], ['fir', 375, 470, 50], ['bush', 400, 496, 30], ['bush', 372, 530, 30],
-  ['fir', 870, 468, 50], ['fir', 910, 464, 44], ['fir', 950, 468, 50], ['bush', 830, 496, 30], ['bush', 858, 530, 30],
-  ['fir', 462, 452, 50], ['fir', 775, 456, 50],
-  ['fir', 480, 592, 44], ['fir', 785, 592, 44],
-  ['sapling', 480, 762, 60], ['sapling', 775, 758, 60],
-  // Beside the gate road and along the front wall.
-  ['fir', 510, 892, 66], ['bush', 480, 912, 40], ['bush', 520, 918, 40],
-  ['fir', 745, 892, 66], ['bush', 715, 912, 40], ['bush', 775, 918, 40],
-  ['fir', 215, 1042, 76], ['bush', 265, 1040, 42], ['fir', 305, 1056, 46],
-  ['fir', 1015, 1042, 72], ['bush', 965, 1048, 42], ['fir', 925, 1062, 50], ['fir', 765, 1056, 70],
+  // Everything inside the wall comes with PalaceBuildings' lawn piece.
+  // Flower bushes along the foot of the front wall, outside it.
+  ['bush', 215, 1168, 34], ['bush', 275, 1180, 30], ['bush', 335, 1192, 34], ['bush', 392, 1203, 30], ['bush', 478, 1226, 34],
+  ['bush', 772, 1226, 34], ['bush', 842, 1203, 30], ['bush', 900, 1192, 34], ['bush', 960, 1180, 30], ['bush', 1012, 1168, 34],
   // Forest and rocks outside the wall.
   ['pine', 30, 112, 110], ['pine', 200, 142, 105], ['fir', 285, 165, 85], ['pine', 410, 62, 95],
   ['pine', 775, 77, 95], ['fir', 880, 167, 80], ['fir', 965, 195, 75], ['pine', 1110, 112, 110],
@@ -72,6 +52,8 @@ const ITEMS: readonly Item[] = [
 // grounds stand in front of the back wall and behind the gate wall.
 const WALL = { left: 750, top: 98.5, w: 534, h: 548, rows: 1072 };
 const WALL_BANDS = [0, 210, 335, 550, 760, WALL.rows] as const;
+// Picture rows below this are outside the front wall: those items stack above the gate band.
+const FRONT_ROW = 1130;
 const SHADOW = 'drop-shadow(0 2px 2px rgba(20,60,10,0.45))';
 
 export function PalaceDecor() {
@@ -100,12 +82,10 @@ export function PalaceDecor() {
         const foot = my(y);
         return (
           <div key={i} data-testid={`palace-${name}`} className="pointer-events-none absolute"
-            style={{ left: mx(x) - w / 2, top: foot - h, width: w, height: h, zIndex: Math.round(foot) + (name === 'lion' ? 60 : 0) }}>
-            {name !== 'lion' && (
-              <div aria-hidden="true" className="absolute"
-                style={{ left: '-4%', right: '-4%', bottom: -w * 0.1, height: w * 0.4, borderRadius: '50%',
-                  background: 'radial-gradient(closest-side, rgba(20,60,10,0.5), rgba(20,60,10,0))' }} />
-            )}
+            style={{ left: mx(x) - w / 2, top: foot - h, width: w, height: h, zIndex: Math.round(foot) + (y > FRONT_ROW ? 90 : 0) }}>
+            <div aria-hidden="true" className="absolute"
+              style={{ left: '-4%', right: '-4%', bottom: -w * 0.1, height: w * 0.4, borderRadius: '50%',
+                background: 'radial-gradient(closest-side, rgba(20,60,10,0.5), rgba(20,60,10,0))' }} />
             <div className="absolute inset-0 overflow-hidden" style={width < 0 ? { transform: 'scaleX(-1)' } : undefined}>
               <img src={sheet.url} alt="" draggable={false} className="absolute max-w-none"
                 style={{ left: -sx * s, top: -sy * s, width: sheet.w * s, height: sheet.h * s }} />
