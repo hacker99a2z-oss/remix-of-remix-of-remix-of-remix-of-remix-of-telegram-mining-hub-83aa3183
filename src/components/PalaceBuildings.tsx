@@ -1,4 +1,4 @@
-import castle from '@/assets/palace-castle.webp.asset.json';
+import castle from '@/assets/palace-castle-bare-poles.webp.asset.json';
 import cottageFarLeft from '@/assets/palace-cottage-far-left.webp.asset.json';
 import cottageLeft from '@/assets/palace-cottage-left.webp.asset.json';
 import cottageRight from '@/assets/palace-cottage-right.webp.asset.json';
@@ -6,6 +6,7 @@ import cottageFarRight from '@/assets/palace-cottage-far-right.webp.asset.json';
 import lawn from '@/assets/palace-lawn-and-paths.webp.asset.json';
 import wallsideTrees from '@/assets/palace-wallside-trees.webp.asset.json';
 import gateRoad from '@/assets/palace-gate-road.webp.asset.json';
+import { PalaceFlag } from './PalaceFlag';
 
 // Pieces of the owner's castle picture, each its own transparent sprite in native map
 // pixels on the upper-right grass. Every piece sits where the picture has it under one
@@ -35,6 +36,10 @@ const BUILDINGS = [
 
 // The owner asked for the whole group smaller: every piece shrinks by SCALE toward ANCHOR
 // (top centre of the castle), so the layout stays exactly as in the picture.
+// The castle's flags wave: [flag sheet row, x, y] of each cloth cell in castle sprite px (520 x 538).
+const CASTLE_FLAGS = [[4, 249, -5], [5, 107, 44], [6, 161, 42], [7, 345, 44]] as const;
+const CASTLE_SPRITE = { w: 520, h: 538 } as const;
+
 const SCALE = 0.8;
 const ANCHOR = { x: 1022, y: 73 } as const;
 const sx = (x: number) => ANCHOR.x + (x - ANCHOR.x) * SCALE;
@@ -60,6 +65,9 @@ export function PalaceBuildings() {
           <div key={b.id} data-testid={`palace-${b.id}`} className="pointer-events-none absolute"
             style={{ left: sx(b.left), top: foot - h, width: w, height: h, zIndex: Math.round(foot) }}>
             <img src={b.url} alt={b.name} draggable={false} width={w} height={h} className="absolute inset-0 max-w-none" />
+            {b.id === 'castle' && CASTLE_FLAGS.map(([row, x, y]) => (
+              <PalaceFlag key={row} row={row} x={x} y={y} kx={w / CASTLE_SPRITE.w} ky={h / CASTLE_SPRITE.h} />
+            ))}
           </div>
         );
       })}

@@ -521,3 +521,8 @@
 .race-controls { bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); }
 /* Top-left corner of the screen, where the owner asked for it. */
 .race-exit { top: calc(env(safe-area-inset-top, 0px) + 16px); }
+
+/* Palace flags: one wind cycle of 24 frames laid side by side; the sheet slides one cell per step. */
+.palace-flag-frames { animation: palace-flag-wave 1.9s steps(24) infinite; will-change: transform; }
+@keyframes palace-flag-wave { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .palace-flag-frames { animation: none; } }

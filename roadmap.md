@@ -85,3 +85,4 @@
 - [x] Use the supplied Blender file alone: preserve its geometry with temporary purple finishes; the owner has no separate texture files, so original decals are unavailable.
 
 - [x] Entry bubble over the character in the green circle; a tap animates to the whole race track between the header and the tabs, swaps the joystick for gas and brake pedals, and the car steers itself (verified at 507×790).
+- [x] Palace grounds match the owner's picture; the wall-tower and castle flags wave in the wind.

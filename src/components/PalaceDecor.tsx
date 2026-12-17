@@ -1,4 +1,5 @@
-import wallArt from '@/assets/palace-wall-full.webp.asset.json';
+import wallArt from '@/assets/palace-wall-bare-poles.webp.asset.json';
+import { PalaceFlag } from './PalaceFlag';
 import propsArt from '@/assets/palace-props.webp.asset.json';
 import groundsArt from '@/assets/palace-grounds-pieces.webp.asset.json';
 
@@ -54,6 +55,9 @@ const WALL = { left: 750, top: 98.5, w: 534, h: 548, rows: 1072 };
 const WALL_BANDS = [0, 210, 335, 550, 760, WALL.rows] as const;
 // Picture rows below this are outside the front wall: those items stack above the gate band.
 const FRONT_ROW = 1130;
+// The tower flags wave: [flag sheet row, x, y] of each cloth cell in wall sprite px (992 wide).
+const WALL_FLAGS = [[0, 130, 49], [1, 852, 50], [2, 42, 369], [3, 938, 370]] as const;
+const WALL_COLS = 992;
 const SHADOW = 'drop-shadow(0 2px 2px rgba(20,60,10,0.45))';
 
 export function PalaceDecor() {
@@ -72,6 +76,14 @@ export function PalaceDecor() {
               draggable={false} className="absolute left-0 max-w-none"
               style={{ top: -y, width: WALL.w, height: WALL.h, filter: SHADOW }} />
           </div>
+        );
+      })}
+      {WALL_FLAGS.map(([row, x, y]) => {
+        // Stack with the wall band the flag's pole belongs to.
+        const to = WALL_BANDS.find(b => b > y + 40) ?? WALL.rows;
+        return (
+          <PalaceFlag key={row} row={row} x={x} y={y} kx={WALL.w / WALL_COLS} ky={k} left={WALL.left} top={WALL.top}
+            zIndex={Math.round(WALL.top + Math.round(to * k))} />
         );
       })}
       {ITEMS.map(([name, x, y, width], i) => {
